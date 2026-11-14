@@ -1,7 +1,6 @@
 import sys
 sys.stdout.reconfigure(encoding="utf-8")
 
-import warnings
 from datetime import date, timedelta
 
 import pandas as pd
@@ -22,8 +21,6 @@ from ui_theme import (
     build_trade_pnl_chart,
     prepare_trade_log_display,
 )
-
-warnings.filterwarnings("ignore")
 
 # ==========================================
 # CONFIGURATION & PAGE SETUP

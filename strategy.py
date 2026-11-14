@@ -7,23 +7,44 @@
 #                   → ONLY moves UP, never retreats
 # Exit Layer 3    : Hard breakdown  Close < HMA50
 # =============================================================================
+import os
 import sys
 sys.stdout.reconfigure(encoding="utf-8")
 
-import warnings
 import zlib
 from datetime import date, datetime, timedelta
 
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
-warnings.filterwarnings("ignore")
 
 try:
-    from vnstock.api.quote import Quote as VnQuote  # type: ignore[import]
+    import vnstock
+    from vnstock import Market
+    from vnstock.errors import VnstockError
     VNSTOCK_AVAILABLE = True
-except Exception:
+except ImportError:
+    vnstock = None  # type: ignore[assignment]
+    Market = None  # type: ignore[assignment]
+    VnstockError = Exception  # type: ignore[assignment,misc]
     VNSTOCK_AVAILABLE = False
+
+# ==========================================
+# CENTRALIZED DATA SOURCE CONFIG (Gen 6)
+# ==========================================
+# Centralized Open API source declaration (override with VNSTOCK_SOURCE env var).
+VNSTOCK_SOURCE: str = os.environ.get("VNSTOCK_SOURCE", "dnse").strip()
+_SOURCE_CONFIGURED = False
+
+
+def configure_vnstock_source(source: str | None = None) -> str:
+    """Configures the single process-wide vnstock Generation 6 data source."""
+    global _SOURCE_CONFIGURED
+    chosen = (source if source is not None else VNSTOCK_SOURCE).strip()
+    if VNSTOCK_AVAILABLE and chosen and not _SOURCE_CONFIGURED:
+        vnstock.sources.use(chosen)
+        _SOURCE_CONFIGURED = True
+    return chosen
 
 
 # ==========================================
@@ -63,21 +84,38 @@ def _generate_sample_data(symbol: str, start: str, end: str) -> pd.DataFrame:
 
 
 def fetch_historical_data(symbol: str, start_date: str, end_date: str):
-    """Fetches historical OHLCV data from vnstock (with synthetic fallback)."""
+    """Fetches historical OHLCV data from vnstock Generation 6 (with synthetic fallback)."""
     if VNSTOCK_AVAILABLE:
         try:
-            q = VnQuote(symbol=symbol, source='VCI')
-            raw = q.history(start=start_date, end=end_date, interval='1D')
+            configure_vnstock_source()
+            raw = Market().equity(symbol).ohlcv(
+                start=start_date,
+                end=end_date,
+                interval="1D",
+                compat="v5",
+            )
             if raw is not None and len(raw) > 0:
                 df = raw.copy()
-                df["time"] = pd.to_datetime(df["time"])
+                # Gen 6 returns Asia/Ho_Chi_Minh tz-aware timestamps; normalize to tz-naive midnight to match v4 & synthetic dates.
+                t = pd.to_datetime(df["time"])
+                if t.dt.tz is not None:
+                    t = t.dt.tz_convert("Asia/Ho_Chi_Minh").dt.tz_localize(None)
+                df["time"] = t.dt.normalize().dt.as_unit("ns")
                 df = df.set_index("time").sort_index()
                 df = df[~df.index.duplicated(keep="last")]
                 df = df[["open", "high", "low", "close", "volume"]].astype(float)
+                schema_changes = getattr(raw, "attrs", {}).get("schema_changes")
+                if schema_changes:
+                    df.attrs["schema_changes"] = schema_changes
                 return df, True, None
             return _generate_sample_data(symbol, start_date, end_date), False, "vnstock returned no rows."
-        except Exception as exc:
-            return _generate_sample_data(symbol, start_date, end_date), False, f"Fetch failed: {exc}"
+        except VnstockError as exc:
+            code = getattr(exc, "code", None)
+            action = getattr(exc, "action", None)
+            detail = f"[{code}] {exc}" if code else str(exc)
+            if action:
+                detail = f"{detail} ({action})"
+            return _generate_sample_data(symbol, start_date, end_date), False, f"Fetch failed: {detail}"
     return _generate_sample_data(symbol, start_date, end_date), False, "vnstock not installed."
 
 

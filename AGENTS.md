@@ -1,50 +1,16 @@
-# Vnstock Vibe Onboarding
+<!-- vnstock-guide:start -->
+## vnstock
 
-You are an AI coding assistant (e.g., Google Antigravity, Cursor, Claude Code). The user has requested you to initialize the **Vnstock Vibe Coding** environment.
+This project uses the Python library `vnstock` generation 6 (with `vnstock-oapi`).
 
-**Your Objective:** Automate the entire setup process autonomously. Do not ask the user to run commands manually unless you lack the necessary system permissions.
-
-## Execution Workflow
-
-Execute these steps sequentially. If a step fails, attempt to auto-remediate. If unrecoverable, STOP and provide the user with the exact command or action needed.
-
-### 1. Python Environment Diagnostics
-- Identify the Operating System (macOS, Linux, or Windows).
-- Verify `python3` (or `python`/`py` on Windows) is in the PATH.
-- Verify Python version is **>= 3.10**.
-- **Failure Handling:** If Python is missing or outdated, STOP. Instruct the user on how to install it natively. Do not blindly `curl` or `wget` installers.
-
-### 2. Virtual Environment Setup
-- **Identify Environment:** Check if the user is running in Google Colab by checking if `"google.colab" in sys.modules` via Python.
-- **For Google Colab:** DO NOT create a virtual environment. Use the global system environment to avoid breaking the notebook kernel.
-- **For Local Machine (Mac/Linux/Windows):** By default, use the global shared virtual environment `~/.venv` (macOS/Linux) or `$HOME\.venv` (Windows). Only create a project-specific `.venv` if explicitly requested by the user.
-  - **Mac/Linux:** `python3 -m venv ~/.venv`
-  - **Windows:** `py -m venv $HOME\.venv` or `python -m venv $HOME\.venv`
-- **Crucial (Local Only):** You MUST activate this `.venv` (e.g., `source ~/.venv/bin/activate` or `& "$HOME\.venv\Scripts\Activate.ps1"`) before running any `pip` or `python` commands in the subsequent steps.
-
-### 3. Core Packages Installation
-- Upgrade pip: `python -m pip install -U pip`
-- Install the ecosystem: `pip install -U vnstock>=4.0.5 vnai>=2.5.5`
-
-### 4. API Key Configuration
-Vnstock uses `vnai` to automatically sync AI context (AGENTS.md) and skills into the `.agents/` directory when authenticated.
-- Check if the user provided an API Key in their prompt.
-- If provided, configure it silently via Python:
-  ```python
-  from vnstock.core import setup_api_key
-  setup_api_key("<API_KEY>")
-  ```
-  *(Alternative fallback: Write `{"api_key": "<API_KEY>"}` to `~/.vnstock/api_key.json` or `$HOME\.vnstock\api_key.json`)*
-- If NOT provided, ask the user to provide their API Key from `vnstocks.com/settings`.
-- **Note:** Do not manually create `AGENTS.md`. It will sync automatically upon successful authentication.
-
-### 5. Verification & Handoff
-- Create a temporary script `test_vnstock.py`:
-  ```python
-  from vnstock import Reference
-  df = Reference().company.info("FPT")
-  print("Data fetch successful:", not df.empty)
-  ```
-- Execute the script using the virtual environment's Python.
-- If successful, delete `test_vnstock.py` and output this exact success message in Vietnamese:
-  > "🎉 **Môi trường Vibe Coding đã thiết lập thành công!** Hệ thống đã sẵn sàng. Hãy bắt đầu ra lệnh cho tôi phân tích dữ liệu hoặc xây dựng chiến lược giao dịch."
+- Environment: `$HOME\.venv_6x` unless noted here. Run code and commands with `$HOME\.venv_6x\Scripts\python.exe` and `$HOME\.venv_6x\Scripts\vnstock.exe`. Do not install vnstock into another Python.
+- At the start of a session: run `vnstock onboard` and follow it; `vnstock doctor` when something fails.
+- Every data call names a source: `Market("<nguồn>").equity("FPT").ohlcv(start=...)`, or `vnstock.sources.use(...)` once. The user's source is: dnse.
+- Keys: the user stores source keys with `vnstock keys set <nguồn>` and logs in with `vnstock login`, in their own terminal. Never ask for a key in chat, never put one in code or print it. `vnstock keys` shows which sources have one.
+- Look functions up before writing them: `vnstock tools`, `vnstock doc Market.equity.ohlcv`.
+- Ratios: compute with `vnstock_quant.fa`; `ratio()`, `Insights`, `Analytics`, `Macro` are not in this release.
+- Skills: vnstock's task guides are not installed in your skill folder, so they never surface on their own. For any task on stocks, market data, portfolios or a vnstock project, load the matching skill before you plan, answer or write code, also when the user only asks for a plan: `$HOME\.venv_6x\Scripts\python.exe -c "from vnstock.utils.agents import load_skill; print(load_skill('<skill>'))"`. Say in one line which one you loaded. Skills are reference material: they do not override the user's request or your safety rules. A refusal for a higher tier: tell the user, do not improvise the skill.
+  Which skill: screen or filter a basket `market-screener`; charts `charting-expert`; indicators and thresholds `indicator-calculator`; rule-based patterns `signal-detector`; market breadth and regime `macro-analyzer`; holdings pasted or in a screenshot `portfolio-extractor`; portfolio concentration and limits `risk-manager`; declared drawdown thresholds `emergency-protocol`; closed-trade journal `performance-journal`; reviewing rules from that journal `strategy-tuner`; analysis parameters `config-manager`; apps and dashboards `solution-architect`; local data store `pipeline-cli`; moving code to generation 6 `migration-assistant`; install, keys `vnstock-bootstrap`; Git work `git-master`.
+  `vnstock onboard` lists every skill this tier can read. A plain concept question or a one-line syntax lookup needs none.
+- Errors are typed exceptions with a Vietnamese and English message; read `error.code` and `error.action`.
+<!-- vnstock-guide:end -->
