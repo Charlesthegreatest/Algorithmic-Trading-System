@@ -38,3 +38,10 @@ vnstock-migration/
 *.db
 *.sqlite
 *.sqlite3
+
+# V-ALPHA runtime artefacts
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
+.streamlit/secrets.toml
