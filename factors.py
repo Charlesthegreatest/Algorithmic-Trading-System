@@ -373,12 +373,14 @@ def compute_factors(panel_df: pd.DataFrame, cfg: VAlphaConfig) -> FactorPanel:
 
 
 def compose_entry_mask(factors: FactorPanel, cfg: VAlphaConfig) -> np.ndarray:
-    """Combines Tier 1, Tier 2, and Tier 3 masks according to the active ablation flags."""
+    """Combines mandatory 30B VND liquidity floor with active strategy module masks."""
     mask = (
         factors.arrays["tier3_trigger"].copy()
         if cfg.use_tier3_squeeze
         else factors.arrays["base_breakout"].copy()
     )
+    # Mandatory 20D liquidity floor (30B VND) runs independently of Tier 2 Top-5 RS gate
+    mask &= factors.arrays["liquid_ok"]
     if cfg.use_tier1_regime:
         mask &= factors.arrays["tier1_pass"]
     if cfg.use_tier2_rs_rank:

@@ -1,13 +1,13 @@
 """
-V-ALPHA Quantitative System (VN30 Pilot Edition) — Utilitarian Chartless Quant Terminal.
+Algorithmic Trading System — Utilitarian Chartless Quant Terminal.
 
 Pure presentation layer built on native Streamlit 1.67 components:
 - Zero Plotly charts, zero custom CSS hacks, zero deprecated `use_container_width`
 - Sidebar `st.form("quant_control_form")` + external EOD Parquet updater
 - 3 dynamic tabs (`on_change="rerun"`):
-  1. Executive Performance & Ablation Matrix
-  2. EOD VN30 Cross-Sectional Radar
-  3. VN30 30-Ticker Accordion Audit & Active Ledger
+  1. Executive Performance
+  2. EOD Top 100 cổ phiếu Radar
+  3. Top 100 cổ phiếu
 """
 
 from __future__ import annotations
@@ -21,14 +21,14 @@ import streamlit as st
 
 from config import PARQUET_PATH, VAlphaConfig
 from data_manager import load_market_panel, load_panel_metadata, update_market_panel
-from engine import BacktestResult, run_ablation_study, run_backtest
+from engine import BacktestResult, run_backtest
 from factors import FactorPanel, compute_factors
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 st.set_page_config(
-    page_title="V-ALPHA Quant Terminal (VN30)",
+    page_title="Algorithmic Trading System",
     page_icon=":material/analytics:",
     layout="wide",
 )
@@ -54,11 +54,9 @@ def cached_compute_factors(mtime_ns: int, cfg: VAlphaConfig) -> FactorPanel:
 def cached_run_engine(
     mtime_ns: int,
     cfg: VAlphaConfig,
-) -> tuple[BacktestResult, pd.DataFrame]:
+) -> BacktestResult:
     factors = cached_compute_factors(mtime_ns, cfg)
-    result = run_backtest(factors, cfg)
-    ablation_df = run_ablation_study(factors, cfg)
-    return result, ablation_df
+    return run_backtest(factors, cfg)
 
 
 def _parquet_mtime_ns() -> int:
@@ -70,14 +68,14 @@ def _parquet_mtime_ns() -> int:
 # =============================================================================
 @st.fragment
 def render_vn30_accordion(result: BacktestResult) -> None:
-    """Isolated fragment for searching, sorting, and inspecting all 30 VN30 tickers."""
-    st.subheader("VN30 30-Ticker Audit Accordion")
+    """Isolated fragment for searching, sorting, and inspecting all tickers."""
+    st.subheader("Audit Accordion")
 
     c_search, c_sort = st.columns([1.6, 1.4])
     query = c_search.text_input(
         "Search Ticker",
         value="",
-        placeholder="Filter VN30 symbol (e.g. FPT, HPG, VCB)...",
+        placeholder="Filter symbol (e.g. FPT, HPG, VCB)...",
         key="audit_search_query",
     ).strip().upper()
     sort_mode = c_sort.selectbox(
@@ -163,7 +161,7 @@ def render_vn30_accordion(result: BacktestResult) -> None:
 # =============================================================================
 # MAIN TERMINAL LAYOUT
 # =============================================================================
-st.title("V-ALPHA Quantitative System · VN30 Pilot")
+st.title("Algorithmic Trading System")
 
 # --- Sidebar: Data Lake Updater (Outside Form) ---
 with st.sidebar:
@@ -242,13 +240,9 @@ with st.sidebar:
             bt_start = c_d1.date_input("Start", value=min_avail_date, min_value=min_avail_date, max_value=max_avail_date)
             bt_end = c_d2.date_input("End", value=max_avail_date, min_value=min_avail_date, max_value=max_avail_date)
 
-        with st.expander("🧪 Ablation Switches", expanded=True):
-            sw_t1 = st.checkbox("Tier 1: Regime (KAMA / ER / CHOP / ADX)", value=True)
-            sw_t2 = st.checkbox("Tier 2: VN30 Top 5 RS & 30B Liq", value=True)
-            sw_t3 = st.checkbox("Tier 3: Squeeze / VCP Contraction", value=True)
-            sw_be = st.checkbox("Phase 2: Fast Breakeven Ratchet", value=True)
-            sw_pyr = st.checkbox("Phase 3: Asymmetric Pyramiding (50/25%)", value=True)
-            sw_p4 = st.checkbox("Phase 4: Parabolic / RSI Div Tightening", value=True)
+        with st.expander("🧪 Strategy Modules", expanded=True):
+            sw_t1 = st.checkbox("Regime Filter (KAMA / ER / CHOP / ADX)", value=True)
+            sw_pyr = st.checkbox("Asymmetric Pyramiding (50/25%)", value=True)
 
         with st.expander("🎛️ Core Thresholds & Multipliers", expanded=False):
             er_min = st.slider("ER(10) Min", 0.10, 0.60, 0.30, 0.05)
@@ -273,11 +267,11 @@ cfg = VAlphaConfig(
     slippage_pct=float(slippage_pct),
     execution_mode=exec_mode,  # type: ignore[arg-type]
     use_tier1_regime=bool(sw_t1),
-    use_tier2_rs_rank=bool(sw_t2),
-    use_tier3_squeeze=bool(sw_t3),
-    use_fast_breakeven=bool(sw_be),
+    use_tier2_rs_rank=False,
+    use_tier3_squeeze=False,
+    use_fast_breakeven=False,
     use_pyramiding=bool(sw_pyr),
-    use_phase4_tightening=bool(sw_p4),
+    use_phase4_tightening=False,
     er_min=float(er_min),
     chop_max=float(chop_max),
     vol_surge_mult=float(vol_mult),
@@ -289,8 +283,8 @@ cfg = VAlphaConfig(
     backtest_end=bt_end.strftime("%Y-%m-%d") if use_custom_dates else None,
 )
 
-with st.spinner("Running vectorized VN30 factor engine & 4-stage ablation..."):
-    result, ablation_df = cached_run_engine(mtime_ns, cfg)
+with st.spinner("Running strategy engine..."):
+    result = cached_run_engine(mtime_ns, cfg)
 
 st.caption(
     f"Window: `{result.start_date.strftime('%Y-%m-%d')}` → `{result.end_date.strftime('%Y-%m-%d')}`  ·  "
@@ -304,14 +298,14 @@ st.caption(
 # =============================================================================
 tab_perf, tab_radar, tab_audit = st.tabs(
     [
-        "📊 Executive Performance & Ablation Matrix",
-        "📡 EOD VN30 Cross-Sectional Radar",
-        "🗂️ VN30 30-Ticker Accordion Audit & Active Ledger",
+        "📊 Executive Performance",
+        "📡 EOD Top 100 Radar",
+        "🗂️ Top 100 ",
     ],
     on_change="rerun",
 )
 
-# --- TAB 1: Executive Performance & Ablation Matrix ---
+# --- TAB 1: Executive Performance ---
 if tab_perf.open:
     with tab_perf:
         k = result.kpis
@@ -328,23 +322,6 @@ if tab_perf.open:
             st.metric("Max Drawdown %", f"{k['max_drawdown_pct']:.2f}%", border=True)
             st.metric("Sharpe Ratio", f"{k['sharpe_ratio']:.2f}", border=True)
             st.metric("Total Closed Trades", f"{int(k['closed_trades'])}", border=True)
-
-        st.subheader("Cumulative Ablation Matrix")
-        st.dataframe(
-            ablation_df,
-            hide_index=True,
-            column_config={
-                "Stage": st.column_config.TextColumn("Stage", pinned=True),
-                "Net Profit %": st.column_config.NumberColumn("Net Profit %", format="%+.2f%%"),
-                "CAGR %": st.column_config.NumberColumn("CAGR %", format="%+.2f%%"),
-                "Profit Factor": st.column_config.NumberColumn("Profit Factor", format="%.2f"),
-                "Win Rate %": st.column_config.NumberColumn("Win Rate %", format="%.1f%%"),
-                "Expectancy (R)": st.column_config.NumberColumn("Expectancy (R)", format="%+.2fR"),
-                "Max Drawdown %": st.column_config.NumberColumn("Max Drawdown %", format="%.2f%%"),
-                "Sharpe Ratio": st.column_config.NumberColumn("Sharpe Ratio", format="%.2f"),
-                "Closed Trades": st.column_config.NumberColumn("Closed Trades", format="%d"),
-            },
-        )
 
         col_eq, col_dd = st.columns(2)
         with col_eq:
@@ -364,12 +341,12 @@ if tab_perf.open:
                     color=["#F87171"],
                 )
 
-# --- TAB 2: EOD VN30 Cross-Sectional Radar ---
+# --- TAB 2: EOD Top 100 cổ phiếu Radar ---
 if tab_radar.open:
     with tab_radar:
         fc = result.funnel_counts
         with st.container(horizontal=True):
-            st.metric("VN30 Universe", f"{fc['universe']}", border=True)
+            st.metric("Universe", f"{fc['universe']}", border=True)
             st.metric("Tier 1 Passed", f"{fc['tier1_passed']}", border=True)
             st.metric("Top 5 RS", f"{fc['top5_rs']}", border=True)
             st.metric("Squeeze/VCP Ready", f"{fc['squeeze_vcp_ready']}", border=True)
@@ -395,10 +372,11 @@ if tab_radar.open:
             },
         )
 
-# --- TAB 3: VN30 30-Ticker Accordion Audit & Active Ledger ---
+# --- TAB 3: Top 100 cổ phiếu ---
 if tab_audit.open:
     with tab_audit:
-        st.subheader("Active Multi-Lot Positions")
+        st.subheader("Top 100 cổ phiếu — Audit & Active Ledger")
+        st.markdown("**Active Multi-Lot Positions**")
         if not result.active_positions_df.empty:
             st.dataframe(
                 result.active_positions_df,

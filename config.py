@@ -40,14 +40,14 @@ VN30_TICKERS: tuple[str, ...] = (
 DEFAULT_SOURCE_CHAIN: tuple[str, ...] = ("dnse", "ssi", "tcbs", "fhsc")
 
 # =============================================================================
-# DEFAULT ABLATION FLAGS (MODULE-LEVEL EXPORTS)
+# DEFAULT STRATEGY MODULE FLAGS (MODULE-LEVEL EXPORTS)
 # =============================================================================
 USE_TIER1_REGIME: bool = True
-USE_TIER2_RS_RANK: bool = True
-USE_TIER3_SQUEEZE: bool = True
-USE_FAST_BREAKEVEN: bool = True
+USE_TIER2_RS_RANK: bool = False
+USE_TIER3_SQUEEZE: bool = False
+USE_FAST_BREAKEVEN: bool = False
 USE_PYRAMIDING: bool = True
-USE_PHASE4_TIGHTENING: bool = True
+USE_PHASE4_TIGHTENING: bool = False
 
 ExecutionMode = Literal["ATC_CLOSE", "NEXT_OPEN"]
 

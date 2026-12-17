@@ -1,0 +1,509 @@
+{
+  "updated_at": "2026-11-24 23:57:02",
+  "total": 100,
+  "vn30_count": 30,
+  "midcap_count": 70,
+  "candidates_screened": 382,
+  "universe": [
+    {
+      "ticker": "ACB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "BID",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "BSR",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "BVH",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "CTG",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "FPT",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "GAS",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "GVR",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "HDB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "HPG",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "MBB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "MCH",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "MSN",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "MWG",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "POW",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "SAB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "SSB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "SSI",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "STB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "TCB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "TCX",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VCB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VHM",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VIB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VIC",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VJC",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VNM",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VPB",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VPL",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VRE",
+      "group": "VN30",
+      "adtv_20_vnd": null
+    },
+    {
+      "ticker": "VIX",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 488050431200.0
+    },
+    {
+      "ticker": "SHB",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 341646360250.0
+    },
+    {
+      "ticker": "GEX",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 191619588500.0
+    },
+    {
+      "ticker": "TPB",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 185555338500.0
+    },
+    {
+      "ticker": "VND",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 181941188250.0
+    },
+    {
+      "ticker": "KDH",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 169819225500.0
+    },
+    {
+      "ticker": "VCI",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 163940486250.0
+    },
+    {
+      "ticker": "NVL",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 163312056950.0
+    },
+    {
+      "ticker": "CII",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 154257285250.0
+    },
+    {
+      "ticker": "VSC",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 135155546000.0
+    },
+    {
+      "ticker": "DXG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 134468525800.0
+    },
+    {
+      "ticker": "MSB",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 132422894500.0
+    },
+    {
+      "ticker": "TCH",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 132165179000.0
+    },
+    {
+      "ticker": "GMD",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 123478324000.0
+    },
+    {
+      "ticker": "PNJ",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 120598645750.0
+    },
+    {
+      "ticker": "PVT",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 103135413500.0
+    },
+    {
+      "ticker": "HCM",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 91913914500.0
+    },
+    {
+      "ticker": "VPI",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 90753374650.0
+    },
+    {
+      "ticker": "NKG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 80288941750.0
+    },
+    {
+      "ticker": "LPB",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 73730215500.0
+    },
+    {
+      "ticker": "GEE",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 72224794000.0
+    },
+    {
+      "ticker": "VCG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 69768964000.0
+    },
+    {
+      "ticker": "PVD",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 66124619000.0
+    },
+    {
+      "ticker": "PLX",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 63952584750.0
+    },
+    {
+      "ticker": "PDR",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 60791463500.0
+    },
+    {
+      "ticker": "DIG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 60581439750.0
+    },
+    {
+      "ticker": "EIB",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 58731539000.0
+    },
+    {
+      "ticker": "ORS",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 58354033500.0
+    },
+    {
+      "ticker": "CTD",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 57976080500.0
+    },
+    {
+      "ticker": "FRT",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 57938930500.0
+    },
+    {
+      "ticker": "VCK",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 57799729750.0
+    },
+    {
+      "ticker": "DGW",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 54395436000.0
+    },
+    {
+      "ticker": "DCM",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 53260796500.0
+    },
+    {
+      "ticker": "CTS",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 52631250250.0
+    },
+    {
+      "ticker": "BAF",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 51375122000.0
+    },
+    {
+      "ticker": "KOS",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 44742345062.0
+    },
+    {
+      "ticker": "HDC",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 41672498000.0
+    },
+    {
+      "ticker": "NLG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 39595774750.0
+    },
+    {
+      "ticker": "NAB",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 36656570000.0
+    },
+    {
+      "ticker": "HSG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 36048037250.0
+    },
+    {
+      "ticker": "DBC",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 35024303500.0
+    },
+    {
+      "ticker": "DPM",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 34970176500.0
+    },
+    {
+      "ticker": "GEL",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 34875561250.0
+    },
+    {
+      "ticker": "REE",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 34288486000.0
+    },
+    {
+      "ticker": "HHV",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 30683389350.0
+    },
+    {
+      "ticker": "HDG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 30462211000.0
+    },
+    {
+      "ticker": "HAG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 30077515750.0
+    },
+    {
+      "ticker": "KBC",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 29235195500.0
+    },
+    {
+      "ticker": "HHP",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 27954040500.0
+    },
+    {
+      "ticker": "DPG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 25584269000.0
+    },
+    {
+      "ticker": "NT2",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 25040448750.0
+    },
+    {
+      "ticker": "HVN",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 24812816250.0
+    },
+    {
+      "ticker": "KHG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 24346092900.0
+    },
+    {
+      "ticker": "SBT",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 23575059500.0
+    },
+    {
+      "ticker": "OCB",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 21885238500.0
+    },
+    {
+      "ticker": "MZG",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 21068882500.0
+    },
+    {
+      "ticker": "PET",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 21009347750.0
+    },
+    {
+      "ticker": "DCL",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 21005867000.0
+    },
+    {
+      "ticker": "LPS",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 20769985500.0
+    },
+    {
+      "ticker": "BSI",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 20763947000.0
+    },
+    {
+      "ticker": "VGC",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 20249214500.0
+    },
+    {
+      "ticker": "SZC",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 18836202000.0
+    },
+    {
+      "ticker": "FTS",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 18819499500.0
+    },
+    {
+      "ticker": "PVP",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 18814774750.0
+    },
+    {
+      "ticker": "VTP",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 16864813000.0
+    },
+    {
+      "ticker": "BCM",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 16639187500.0
+    },
+    {
+      "ticker": "DHC",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 16389205250.0
+    },
+    {
+      "ticker": "ANV",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 16347927000.0
+    },
+    {
+      "ticker": "HAH",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 15176486750.0
+    },
+    {
+      "ticker": "PAN",
+      "group": "MIDCAP",
+      "adtv_20_vnd": 14325506250.0
+    }
+  ]
+}

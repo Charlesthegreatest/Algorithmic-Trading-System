@@ -295,6 +295,24 @@ class TestEngineMicrostructureAndRatchet(unittest.TestCase):
         self.assertTrue(all(np.isfinite(ablation["Net Profit %"])))
         self.assertTrue(all(np.isfinite(ablation["Max Drawdown %"])))
 
+    def test_liquidity_floor_30b_applies_when_tier2_off(self) -> None:
+        panel = self._build_handcrafted_panel(
+            closes=[50_000, 51_000, 52_000, 53_000, 54_000],
+            highs=[50_500, 51_500, 52_500, 53_500, 54_500],
+            lows=[49_500, 50_500, 51_000, 52_000, 53_000],
+            vols=[2_000_000] * 5,
+            buy_bars={1},
+        )
+        # Override liquidity to 15B VND (< 30B floor) with liquid_ok=False while Tier 2 gate is OFF
+        panel.arrays["liq_20d_vnd"][:] = 15_000_000_000.0
+        panel.arrays["liquid_ok"][:] = False
+        cfg = VAlphaConfig(use_tier2_rs_rank=False)
+        mask = compose_entry_mask(panel, cfg)
+        self.assertFalse(bool(np.any(mask)))
+        res = run_backtest(panel, cfg)
+        self.assertEqual(int(res.kpis["open_positions"]), 0)
+        self.assertEqual(len(res.trades_df), 0)
+
 
 class TestDataManagerSafety(unittest.TestCase):
     def test_unit_normalization_and_backup_before_overwrite(self) -> None:
