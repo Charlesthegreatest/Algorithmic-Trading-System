@@ -111,9 +111,9 @@ def render_vn30_accordion(result: BacktestResult) -> None:
     for s in summaries:
         header = (
             f"{s.ticker}  |  Số lệnh: {s.trade_count}  |  "
-            f"Lãi/Lỗ ròng: {s.net_pnl_pct:+.2f}%  |  "
+            f"Profit/Loss: {s.net_pnl_pct:+.2f}%  |  "
             f"Win-rate: {s.win_rate:.0f}%  |  "
-            f"Trạng thái: {s.latest_status}"
+            f"Status: {s.latest_status}"
         )
         exp = st.expander(header, key=f"exp_{s.ticker}", on_change="rerun")
         if exp.open:

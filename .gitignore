@@ -29,6 +29,11 @@ __pycache__/
 dist/
 build/
 
+# Local AI assistant config/skills & tests (excluded from GitHub repo)
+.agents/
+AGENTS.md
+tests/
+
 # Logs, backups & temporary files
 logs/*
 !logs/.gitkeep
