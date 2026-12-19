@@ -60,26 +60,16 @@ All rolling windows, moving averages, and cross-sectional rankings at bar $t$ ar
   2. **Candle Conviction:** $\frac{Close_t - Open_t}{High_t - Low_t} \ge 0.65$ (evaluated safely as `0.0` when $High_t = Low_t$).
   3. **Volume Surge:** $Volume_t \ge 1.8 \times SMA_{20}(Volume)_{t-1}$.
   4. **Volatility Expansion:** $ATR_{14,t} > 1.2 \times SMA_{50}(ATR_{14})_t$.
-- **Cross-Sectional Tie-Breaker:** When multiple stocks trigger on the same bar and open portfolio slots are limited, candidates are ranked in descending order of ATR-normalized **Relative Strength (`RS_Score`)**:
-
-  $$\text{RS}_{i,t} = 0.5 \times \left(\frac{Close_{i,t} - Close_{i,t-20}}{ATR_{14,i,t}}\right) + 0.5 \times \left(\frac{Close_{i,t} - Close_{i,t-40}}{ATR_{14,i,t}}\right)$$
+- **Cross-Sectional Tie-Breaker:** When multiple stocks trigger on the same bar and open portfolio slots are limited, candidates are ranked in descending order by ATR-normalized Relative Strength (`RS_Score`) — averaging the 20-day and 40-day price gains divided by the 14-day ATR (`ATR_14`).
 
 ### Position Sizing & Risk Control
 - **Defaults:** Initial Capital `1,000,000,000 VND`, Max Position (`Lot 1`) `20%` of NAV, Risk per Trade `1.5%` of NAV, Max Concurrent Positions `5`.
-- **Base `Lot 1` Allocation:**
-
-  $$\text{TargetVND} = \min\left(\text{MaxPosPct} \times \text{NAV},\; \frac{\text{RiskPerTradePct} \times \text{NAV}}{(M_1 \times ATR_{14,t}) / Price_t}\right)$$
-
-  bounded by available cash (`cash / (1 + buy_fee_pct)`), divided by the slippage-adjusted entry price, and rounded down to the nearest HOSE 100-share board lot.
+- **Base `Lot 1` Allocation:** Target capital is the smaller of `Max_Pos_Pct × NAV` and the volatility-adjusted risk budget (`Risk_Per_Trade_Pct × NAV` divided by the `M1 × ATR_14` stop distance as a fraction of price), capped by available cash after buy fees (`cash / (1 + buy_fee_pct)`), divided by the slippage-adjusted entry price, and rounded down to 100-share HOSE board lots.
 
 ### Exit & Scaling Mechanics
-- **One-Way Monotonic Ratchet Stop-Loss:** On `Lot 1` entry, the initial stop is set at $SL_0 = \text{EntryPrice} - M_1 \times ATR_{14,\text{entry}}$ ($M_1 = 2.6$). On every subsequent bar $t$, the trailing candidate is $SL_{\text{calc},t} = \text{HighestHigh}_{0..t} - M_t \times ATR_{14,t}$, updated via:
-
-  $$SL_{\text{active},t} = \max\left(SL_{\text{active},t-1},\; SL_{\text{calc},t}\right)$$
-
-  The active stop never moves downward—even if $ATR_{14}$ expands sharply—and exits trigger strictly on daily Close ($Close_t < SL_{\text{active},t}$).
+- **One-Way Monotonic Ratchet Stop-Loss:** On `Lot 1` entry, the initial stop is set at `Entry_Price - M1 × ATR_14` (`M1 = 2.6`). On every subsequent bar, the engine computes a trailing candidate at the highest high since entry minus `M_t × ATR_14` (where `M_t` is `2.6` for `Lot 1` and tightens to `2.2` once 2+ lots are held), and updates the active stop to the higher of the previous stop and the new candidate (never moving downward, even if `ATR_14` expands sharply). Exits trigger strictly on daily Close (`Close_t < SL_active`).
 - **`Asymmetric Pyramiding (50/25%)`:** Up to two scale-in lots (**Lot 2** at `50%` and **Lot 3** at `25%` of `Lot 1` shares, rounded down to 100-share lots) may be added when no forced exit is pending and all three checks pass:
-  1. **Causal Continuation:** $Close_t > \text{PriorLotHigh}_{t-1} + 0.5 \times ATR_{14,t}$ (prior-lot high measured strictly through bar $t-1$).
+  1. **Causal Continuation:** Daily close must exceed the prior lot's highest high (measured strictly through bar `t - 1`) plus `0.5 × ATR_14`.
   2. **Volume Confirmation:** $Volume_t \ge 1.2 \times SMA_{20}(Volume)_{t-1}$.
   3. **Stop-Above-Cost Guard:** $SL_{\text{active},t} > \text{NewWAC}$ (recalculated weighted average cost across all lots including the new scale-in) with sufficient cash available. Once `>= 2` lots are held, the trailing ATR multiplier tightens from `2.6` to `2.2`.
 
